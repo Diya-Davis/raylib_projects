@@ -14,7 +14,15 @@ function setup(width, height, title, fps) {
         angle: -90,
     };
 
-    const systems = [binary];
+    const algae = {
+        name: "02. Algae",
+        axiom: "A",
+        rules: { A: ["A", "B"], B: ["A"] },
+        iteration: 7,
+        angle: 270,
+    };
+
+    const systems = [binary, algae];
     //[
     //    "02. Algae",
     //    "03. Fractal Plant",
