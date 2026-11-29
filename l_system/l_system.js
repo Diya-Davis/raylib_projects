@@ -67,7 +67,7 @@ function drawSelectedSystem(w) {
 function drawFractal(sequence, world, angle) {
     let x = world.width / 2;
     let y = world.height - 20;
-    let length = 5;
+    let length = 7;
     const stack = [];
 
     for (const symbol of sequence) {

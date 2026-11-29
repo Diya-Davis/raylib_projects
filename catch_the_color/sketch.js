@@ -1,5 +1,11 @@
 const r = require("raylib");
-function setup(width, height, title, fps) {
+
+const createBall = function (world) {
+    const ball = {};
+    return ball;
+};
+
+const setup = function (width, height, title, fps) {
     r.SetTraceLogLevel(r.LOG_NONE);
     r.InitWindow(width, height, title);
     r.SetTargetFPS(fps);
@@ -14,16 +20,15 @@ function setup(width, height, title, fps) {
     };
     const ball = { x: 300, y: 100, radius: 15, color: r.RED, speed: 3 };
     const game = { lives: 3, score: 0, targetColor: r.RED };
-
     return { screen, player, balls: [ball], game };
-}
+};
 
-function running() {
+const running = function () {
     return !r.WindowShouldClose();
-}
+};
 
-function draw(world) {
-    const { screen, player, balls } = world;
+const draw = function (world) {
+    const { player, balls } = world;
     r.BeginDrawing();
     r.ClearBackground(r.RAYWHITE);
     for (const ball of balls) {
@@ -37,21 +42,36 @@ function draw(world) {
         player.color,
     );
     r.EndDrawing();
-}
+};
 
-function update(world) {
+const update = function (world) {
     const { screen, player, balls, game } = world;
+
     for (const ball of balls) {
         ball.y += ball.speed;
+
         if (ball.y + ball.radius >= screen.height) {
             game.lives -= 1;
         }
     }
-}
+    const remainingBalls = [];
 
-function teardown() {
+    for (const ball of balls) {
+        if (ball.y + ball.radius <= screen.height) {
+            remainingBalls.push(ball);
+        }
+    }
+
+    if (world.balls.length === 0) {
+        world.balls.push(createBall(world));
+    }
+
+    world.balls = remainingBalls;
+};
+
+const teardown = function () {
     r.CloseWindow();
-}
+};
 
 module.exports = {
     setup,
