@@ -70,6 +70,22 @@ const drawBoard = function (board) {
     drawGrid(board);
 };
 
+const drawSelection = function (board) {
+    const row = Math.floor(board.selectedCell / 3);
+    const col = board.selectedCell % 3;
+
+    r.DrawRectangleLinesEx(
+        {
+            x: board.x + col * board.cellSize,
+            y: board.y + row * board.cellSize,
+            width: board.cellSize,
+            height: board.cellSize,
+        },
+        4,
+        r.SKYBLUE,
+    );
+};
+
 const draw = function (world) {
     const { game, board } = world;
     r.BeginDrawing();
@@ -79,17 +95,40 @@ const draw = function (world) {
     } else {
         r.DrawText("TIC TAC TOE", 150, 50, 40, r.WHITE);
         drawBoard(board);
+        if (!game.isOver) {
+            drawSelection(board);
+        }
     }
     r.EndDrawing();
 };
 
 const update = function (world) {
-    const { game } = world;
+    const { game, board } = world;
     if (r.IsKeyPressed(r.KEY_ONE)) {
         game.mode = "twoPlayer";
     }
     if (r.IsKeyPressed(r.KEY_TWO)) {
         game.mode = "bot";
+    }
+    if (r.IsKeyPressed(r.KEY_RIGHT)) {
+        if (board.selectedCell % 3 < 2) {
+            board.selectedCell++;
+        }
+    }
+    if (r.IsKeyPressed(r.KEY_LEFT)) {
+        if (board.selectedCell % 3 > 0) {
+            board.selectedCell--;
+        }
+    }
+    if (r.IsKeyPressed(r.KEY_DOWN)) {
+        if (board.selectedCell % 3 < 6) {
+            board.selectedCell += 3;
+        }
+    }
+    if (r.IsKeyPressed(r.KEY_UP)) {
+        if (board.selectedCell >= 3) {
+            board.selectedCell -= 3;
+        }
     }
 };
 
