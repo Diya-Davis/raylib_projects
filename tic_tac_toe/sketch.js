@@ -6,7 +6,12 @@ const setup = function (width, height, title, fps) {
     r.SetTargetFPS(fps);
 
     const screen = { width, height, fps, title };
-    const game = { mode: null, isOver: false };
+    const game = {
+        mode: null,
+        isOver: false,
+        currentPlayer: "X",
+        winner: null,
+    };
     const board = {
         cells: Array(9).fill(null),
         x: 150,
@@ -15,7 +20,6 @@ const setup = function (width, height, title, fps) {
         cellSize: 100,
         color: r.GRAY,
         selectedCell: 0,
-        currentPlayer: "X",
     };
     return { screen, game, board };
 };
@@ -102,6 +106,27 @@ const draw = function (world) {
     r.EndDrawing();
 };
 
+const checkWinner = function (board) {
+    const cells = board.cells;
+    winningCombinations = [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8],
+        [0, 3, 6],
+        [1, 4, 7],
+        [2, 5, 8],
+        [0, 4, 8],
+        [2, 4, 6],
+    ];
+    for (const combination of winningCombinations) {
+        const [a, b, c] = combination;
+        if (cells[a] !== null && cells[a] === cells[b] && cells[c]) {
+            return (winner = cells[a]);
+        }
+    }
+    return null;
+};
+
 const update = function (world) {
     const { game, board } = world;
     if (r.IsKeyPressed(r.KEY_ONE)) {
@@ -121,13 +146,23 @@ const update = function (world) {
         }
     }
     if (r.IsKeyPressed(r.KEY_DOWN)) {
-        if (board.selectedCell % 3 < 6) {
+        if (board.selectedCell < 6) {
             board.selectedCell += 3;
         }
     }
     if (r.IsKeyPressed(r.KEY_UP)) {
         if (board.selectedCell >= 3) {
             board.selectedCell -= 3;
+        }
+    }
+    if (r.IsKeyPressed(r.KEY_ENTER)) {
+        if (board.cells[board.selectedCell] === null) {
+            board.cells[board.selectedCell] = game.currentPlayer;
+            const winner = checkWinner(board);
+            if (winner !== null) {
+                game.winner = winner;
+                game.isOver = true;
+            }
         }
     }
 };
