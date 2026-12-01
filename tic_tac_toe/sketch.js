@@ -31,14 +31,12 @@ const running = function () {
 const drawGrid = function (board) {
     for (let i = 1; i < 3; i++) {
         const position = i * board.cellSize;
-        //Vertical Lines
         r.DrawLineEx(
             { x: board.x + position, y: board.y },
             { x: board.x + position, y: board.y + board.size },
             4,
             r.BLACK,
         );
-        //Horizontal Lines
         r.DrawLineEx(
             { x: board.x, y: board.y + position },
             { x: board.x + board.size, y: board.y + position },
@@ -90,6 +88,26 @@ const drawSelection = function (board) {
     );
 };
 
+const drawSymbol = function (board) {
+    const cells = board.cells;
+
+    for (let i = 0; i < cells.length; i++) {
+        if (cells[i] !== null) {
+            const row = Math.floor(i / 3);
+            const col = i % 3;
+            const x = board.x + col * board.cellSize + 20;
+            const y = board.y + row * board.cellSize;
+            r.DrawText(
+                cells[i],
+                x,
+                y,
+                100,
+                board.cells[i] === "X" ? r.DARKBLUE : r.DARKPURPLE,
+            );
+        }
+    }
+};
+
 const draw = function (world) {
     const { game, board } = world;
     r.BeginDrawing();
@@ -99,16 +117,51 @@ const draw = function (world) {
     } else {
         r.DrawText("TIC TAC TOE", 150, 50, 40, r.WHITE);
         drawBoard(board);
+        drawSymbol(board);
         if (!game.isOver) {
             drawSelection(board);
         }
+        if (game.isOver) {
+            if (game.winner === null) {
+                r.DrawText(
+                    "DRAW!",
+                    250,
+                    board.y + board.size + 40,
+                    25,
+                    r.YELLOW,
+                );
+            } else {
+                r.DrawText(
+                    `${game.winner} WINS!`,
+                    250,
+                    board.y + board.size + 40,
+                    25,
+                    r.GREEN,
+                );
+            }
+        } else {
+            r.DrawText(
+                `PLAYER ${game.currentPlayer}'S TURN`,
+                200,
+                board.y + board.size + 40,
+                20,
+                r.WHITE,
+            );
+        }
+        r.DrawText(
+            "PRESS R FOR RESTART",
+            180,
+            board.y + board.size + 80,
+            20,
+            r.WHITE,
+        );
     }
     r.EndDrawing();
 };
 
 const checkWinner = function (board) {
     const cells = board.cells;
-    winningCombinations = [
+    const winningCombinations = [
         [0, 1, 2],
         [3, 4, 5],
         [6, 7, 8],
@@ -120,8 +173,12 @@ const checkWinner = function (board) {
     ];
     for (const combination of winningCombinations) {
         const [a, b, c] = combination;
-        if (cells[a] !== null && cells[a] === cells[b] && cells[c]) {
-            return (winner = cells[a]);
+        if (
+            cells[a] !== null &&
+            cells[a] === cells[b] &&
+            cells[b] === cells[c]
+        ) {
+            return cells[a];
         }
     }
     return null;
@@ -129,11 +186,27 @@ const checkWinner = function (board) {
 
 const update = function (world) {
     const { game, board } = world;
-    if (r.IsKeyPressed(r.KEY_ONE)) {
-        game.mode = "twoPlayer";
+    if (r.IsKeyPressed(r.KEY_R)) {
+        game.gameMode = null;
+        game.winner = null;
+        game.gameOver = false;
+        board.cells = Array(9).fill(null);
+        board.currentPlayer = "X";
+        board.selectedCell = 0;
+        return;
     }
-    if (r.IsKeyPressed(r.KEY_TWO)) {
-        game.mode = "bot";
+    if (game.mode === null) {
+        if (r.IsKeyPressed(r.KEY_ONE)) {
+            game.mode = "twoPlayer";
+        }
+        if (r.IsKeyPressed(r.KEY_TWO)) {
+            game.mode = "bot";
+        }
+        return;
+    }
+
+    if (game.isOver) {
+        return;
     }
     if (r.IsKeyPressed(r.KEY_RIGHT)) {
         if (board.selectedCell % 3 < 2) {
@@ -162,6 +235,10 @@ const update = function (world) {
             if (winner !== null) {
                 game.winner = winner;
                 game.isOver = true;
+            } else if (!board.cells.includes(null)) {
+                game.isOver = true;
+            } else {
+                game.currentPlayer = game.currentPlayer === "X" ? "O" : "X";
             }
         }
     }
