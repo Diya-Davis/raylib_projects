@@ -122,21 +122,21 @@ const draw = function (world) {
             drawSelection(board);
         }
         if (game.isOver) {
-            if (game.winner === null) {
-                r.DrawText(
-                    "DRAW!",
-                    250,
-                    board.y + board.size + 40,
-                    25,
-                    r.YELLOW,
-                );
-            } else {
+            if (game.winner !== null) {
                 r.DrawText(
                     `${game.winner} WINS!`,
                     250,
                     board.y + board.size + 40,
                     25,
                     r.GREEN,
+                );
+            } else {
+                r.DrawText(
+                    "DRAW!",
+                    250,
+                    board.y + board.size + 40,
+                    25,
+                    r.YELLOW,
                 );
             }
         } else {
@@ -187,14 +187,15 @@ const checkWinner = function (board) {
 const update = function (world) {
     const { game, board } = world;
     if (r.IsKeyPressed(r.KEY_R)) {
-        game.gameMode = null;
+        game.mode = null;
         game.winner = null;
-        game.gameOver = false;
+        game.isOver = false;
         board.cells = Array(9).fill(null);
         board.currentPlayer = "X";
         board.selectedCell = 0;
         return;
     }
+
     if (game.mode === null) {
         if (r.IsKeyPressed(r.KEY_ONE)) {
             game.mode = "twoPlayer";
@@ -204,7 +205,6 @@ const update = function (world) {
         }
         return;
     }
-
     if (game.isOver) {
         return;
     }
