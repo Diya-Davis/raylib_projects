@@ -18,8 +18,8 @@ const drawSelection = (board) => {
     const col = board.selectedCell % 3;
     const x = board.x + col * board.cellSize;
     const y = board.y + row * board.cellSize;
-
-    r.DrawRectangleLines(x, y, board.cellSize, board.cellSize, r.GREEN);
+    const color = board.currentPlayer === "X" ? r.GREEN : r.RED;
+    r.DrawRectangleLines(x, y, board.cellSize, board.cellSize, color);
 };
 
 const drawBoard = (board) => {
@@ -40,7 +40,8 @@ const drawBoard = (board) => {
             const col = index % 3;
             const x = board.x + col * board.cellSize + 30;
             const y = board.y + row * board.cellSize + 20;
-            r.DrawText(cell, x, y, 60, r.WHITE);
+            const color = cell === "X" ? r.GREEN : r.RED;
+            r.DrawText(cell, x, y, 60, color);
         }
     });
 };
