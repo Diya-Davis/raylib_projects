@@ -35,12 +35,18 @@ const updateMenu = (game) => {
     }
 };
 
-const drawTwoPlayer = (board) => {
+const drawTwoPlayer = (game, board) => {
     r.DrawText("TWO PLAYER", 200, 50, 30, r.WHITE);
+    if (game.isOver) {
+        r.DrawText(`${game.winner} WINS!`, 220, 500, 30, r.GREEN);
+    }
     drawBoard(board);
 };
 
-const updateTwoPlayer = (board) => {
+const updateTwoPlayer = (game, board) => {
+    if (game.isOver) {
+        return;
+    }
     const input = getInput();
     if (input.right && board.selectedCell % 3 < 2) {
         board.selectedCell++;
@@ -59,8 +65,8 @@ const updateTwoPlayer = (board) => {
         board.cells[board.selectedCell] = board.currentPlayer;
         const winner = checkWinner(board);
         if (winner !== null) {
-            board.winner = winner;
-            board.isOver = true;
+            game.winner = winner;
+            game.isOver = true;
         } else {
             board.currentPlayer = board.currentPlayer === "X" ? "O" : "X";
         }
