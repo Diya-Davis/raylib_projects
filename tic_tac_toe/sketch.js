@@ -24,35 +24,27 @@ const draw = function (world) {
 
     r.BeginDrawing();
     r.ClearBackground(r.BLACK);
-    if (game.state === STATES[3]) {
-        s.drawMenu(game);
+    switch (game.state) {
+        case STATES[3]:
+            s.drawMenu(game);
+            break;
+        case STATES[0]:
+            s.drawTwoPlayer(board);
+            break;
     }
-    if (game.state === STATES[0]) {
-        s.drawTwoPlayer(board);
-    }
-    //if (game.state === STATES[1]) {
-    //    updateBot(game);
-    //}
-    //if (game.state === STATES[2]) {
-    //    updateGameOver(game);
-    //
     r.EndDrawing();
 };
 
 const update = function (world) {
     const { game, board } = world;
-    if (game.state === STATES[3]) {
-        s.updateMenu(game);
+    switch (game.state) {
+        case STATES[3]:
+            s.updateMenu(game);
+            break;
+        case STATES[0]:
+            s.updateTwoPlayer(board);
+            break;
     }
-    if (game.state === STATES[0]) {
-        s.updateTwoPlayer(board);
-    }
-    //if (game.state === STATES[1]) {
-    //    updateBot(game);
-    //}
-    //if (game.state === STATES[2]) {
-    //    updateGameOver(game);
-    //}
 };
 
 const teardown = function () {
