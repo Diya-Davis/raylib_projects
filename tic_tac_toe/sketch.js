@@ -2,7 +2,7 @@ const r = require("raylib");
 
 const { createGame } = require("./game");
 const { createBoard, drawBoard } = require("./board");
-const { drawMenu, updateMenu } = require("./states");
+const s = require("./states");
 const { STATES } = require("./constants");
 
 const setup = function (width, height, title, fps) {
@@ -20,16 +20,16 @@ const running = function () {
 };
 
 const draw = function (world) {
-    const { game } = world;
+    const { board, game } = world;
 
     r.BeginDrawing();
     r.ClearBackground(r.BLACK);
     if (game.state === STATES[3]) {
-        drawMenu(game);
+        s.drawMenu(game);
     }
-    //if (game.state === STATES[0]) {
-    //    update2Player(game);
-    //}
+    if (game.state === STATES[0]) {
+        s.drawTwoPlayer(board);
+    }
     //if (game.state === STATES[1]) {
     //    updateBot(game);
     //}
@@ -42,11 +42,11 @@ const draw = function (world) {
 const update = function (world) {
     const { game, board } = world;
     if (game.state === STATES[3]) {
-        updateMenu(game);
+        s.updateMenu(game);
     }
-    //if (game.state === STATES[0]) {
-    //    update2Player(game);
-    //}
+    if (game.state === STATES[0]) {
+        s.updateTwoPlayer(board);
+    }
     //if (game.state === STATES[1]) {
     //    updateBot(game);
     //}
