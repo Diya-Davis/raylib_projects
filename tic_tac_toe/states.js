@@ -1,6 +1,7 @@
 const r = require("raylib");
 const { STATES } = require("./constants");
 const { getInput } = require("./input");
+const { drawBoard } = require("./board");
 
 const changeState = (game, newState) => {
     game.state = newState;
@@ -33,8 +34,36 @@ const updateMenu = (game) => {
     }
 };
 
+const drawTwoPlayer = (board) => {
+    r.DrawText("TWO PLAYER", 200, 50, 30, r.WHITE);
+    drawBoard(board);
+};
+
+const updateTwoPlayer = (board) => {
+    const input = getInput();
+    if (input.right && board.selectedCell % 3 < 2) {
+        board.selectedCell++;
+    }
+    if (input.left && board.selectedCell % 3 > 0) {
+        board.selectedCell--;
+    }
+    if (input.down && board.selectedCell < 6) {
+        board.selectedCell += 3;
+    }
+
+    if (input.up && board.selectedCell >= 3) {
+        board.selectedCell -= 3;
+    }
+    if (input.enter && board.cells[board.selectedCell] === null) {
+        board.cells[board.selectedCell] = board.currentPlayer;
+        board.currentPlayer = board.currentPlayer === "X" ? "O" : "X";
+    }
+};
+
 module.exports = {
     changeState,
     drawMenu,
     updateMenu,
+    drawTwoPlayer,
+    updateTwoPlayer,
 };
