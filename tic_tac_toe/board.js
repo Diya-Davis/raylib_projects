@@ -1,7 +1,7 @@
 const r = require("raylib");
 const { COLORS } = require("./constants");
 
-const createBoard = function () {
+const createBoard = () => {
     return {
         cells: Array(9).fill(null),
         x: 150,
@@ -9,10 +9,20 @@ const createBoard = function () {
         size: 300,
         cellSize: 100,
         selectedCell: 0,
+        currentPlayer: "X",
     };
 };
 
-const drawBoard = function (board) {
+const drawSelection = (board) => {
+    const row = Math.floor(board.selectedCell / 3);
+    const col = board.selectedCell % 3;
+    const x = board.x + col * board.cellSize;
+    const y = board.y + row * board.cellSize;
+
+    r.DrawRectangleLines(x, y, board.cellSize, board.cellSize, r.GREEN);
+};
+
+const drawBoard = (board) => {
     for (let i = 1; i < 3; i++) {
         let x = board.x + i * board.cellSize;
 
@@ -23,6 +33,16 @@ const drawBoard = function (board) {
 
         r.DrawLine(board.x, y, board.x + board.size, y, COLORS.BOARD);
     }
+    drawSelection(board);
+    board.cells.forEach((cell, index) => {
+        if (cell !== null) {
+            const row = Math.floor(index / 3);
+            const col = index % 3;
+            const x = board.x + col * board.cellSize + 30;
+            const y = board.y + row * board.cellSize + 20;
+            r.DrawText(cell, x, y, 60, r.WHITE);
+        }
+    });
 };
 
 module.exports = {
