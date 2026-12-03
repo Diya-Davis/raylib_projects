@@ -2,7 +2,8 @@ const r = require("raylib");
 
 const { createGame } = require("./game");
 const { createBoard, drawBoard } = require("./board");
-const { drawMenu } = require("./states");
+const { drawMenu, updateMenu } = require("./states");
+const { STATES } = require("./constants");
 
 const setup = function (width, height, title, fps) {
     r.SetTraceLogLevel(r.LOG_NONE);
@@ -19,18 +20,40 @@ const running = function () {
 };
 
 const draw = function (world) {
-    const { board } = world;
+    const { game } = world;
 
     r.BeginDrawing();
     r.ClearBackground(r.BLACK);
-    drawMenu(board);
+    if (game.state === STATES[3]) {
+        drawMenu(game);
+    }
+    //if (game.state === STATES[0]) {
+    //    update2Player(game);
+    //}
+    //if (game.state === STATES[1]) {
+    //    updateBot(game);
+    //}
+    //if (game.state === STATES[2]) {
+    //    updateGameOver(game);
+    //
     r.EndDrawing();
 };
 
-//const update = function (world) {
-//    const { game, board } = world;
-//    updateGame(game, board);
-//};
+const update = function (world) {
+    const { game, board } = world;
+    if (game.state === STATES[3]) {
+        updateMenu(game);
+    }
+    //if (game.state === STATES[0]) {
+    //    update2Player(game);
+    //}
+    //if (game.state === STATES[1]) {
+    //    updateBot(game);
+    //}
+    //if (game.state === STATES[2]) {
+    //    updateGameOver(game);
+    //}
+};
 
 const teardown = function () {
     r.CloseWindow();
@@ -40,6 +63,6 @@ module.exports = {
     setup,
     running,
     draw,
-    //update,
+    update,
     teardown,
 };
