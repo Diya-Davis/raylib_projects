@@ -2,6 +2,7 @@ const r = require("raylib");
 const { STATES } = require("./constants");
 const { getInput } = require("./input");
 const { drawBoard } = require("./board");
+const { checkWinner } = require("./game");
 
 const changeState = (game, newState) => {
     game.state = newState;
@@ -56,7 +57,13 @@ const updateTwoPlayer = (board) => {
     }
     if (input.enter && board.cells[board.selectedCell] === null) {
         board.cells[board.selectedCell] = board.currentPlayer;
-        board.currentPlayer = board.currentPlayer === "X" ? "O" : "X";
+        const winner = checkWinner(board);
+        if (winner !== null) {
+            board.winner = winner;
+            board.isOver = true;
+        } else {
+            board.currentPlayer = board.currentPlayer === "X" ? "O" : "X";
+        }
     }
 };
 
