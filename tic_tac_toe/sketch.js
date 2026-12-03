@@ -29,7 +29,7 @@ const draw = function (world) {
             s.drawMenu(game);
             break;
         case STATES[0]:
-            s.drawTwoPlayer(board);
+            s.drawTwoPlayer(game, board);
             break;
     }
     r.EndDrawing();
@@ -42,7 +42,7 @@ const update = function (world) {
             s.updateMenu(game);
             break;
         case STATES[0]:
-            s.updateTwoPlayer(board);
+            s.updateTwoPlayer(game, board);
             break;
     }
 };
