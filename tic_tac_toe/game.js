@@ -21,7 +21,6 @@ const checkWinner = (board) => {
             return board.cells[a];
         }
     }
-
     return null;
 };
 
