@@ -1,7 +1,7 @@
 const r = require("raylib");
-
+const { getInput } = require("./input");
 const { createGame } = require("./game");
-const { createBoard, drawBoard } = require("./board");
+const { createBoard } = require("./board");
 const s = require("./states");
 const { STATES } = require("./constants");
 
@@ -21,7 +21,6 @@ const running = function () {
 
 const draw = function (world) {
     const { board, game } = world;
-
     r.BeginDrawing();
     r.ClearBackground(r.BLACK);
     switch (game.state) {
@@ -37,6 +36,13 @@ const draw = function (world) {
 
 const update = function (world) {
     const { game, board } = world;
+    const input = getInput();
+    if (input.restart) {
+        Object.assign(game, createGame());
+        Object.assign(board, createBoard());
+        game.state = STATES[3];
+        return;
+    }
     switch (game.state) {
         case STATES[3]:
             s.updateMenu(game);

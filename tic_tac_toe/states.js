@@ -37,12 +37,12 @@ const updateMenu = (game) => {
 
 const drawTwoPlayer = (game, board) => {
     r.DrawText("TWO PLAYER", 200, 50, 30, r.WHITE);
-    r.DrawText("PRESS-[R] TO RESTART", 170, 530, 20, r.WHITE);
+    r.DrawText("PRESS-[R] TO RESTART", 170, 550, 20, r.WHITE);
     if (game.isOver) {
         if (game.winner === null) {
             r.DrawText(`DRAW, TRY AGAIN!`, 170, 500, 30, r.YELLOW);
         } else {
-            r.DrawText(`${game.winner} WINS!`, 240, 500, 30, r.GREEN);
+            r.DrawText(`${game.winner} WINS!`, 220, 500, 30, r.GREEN);
         }
     }
     drawBoard(board);
@@ -51,10 +51,6 @@ const drawTwoPlayer = (game, board) => {
 const updateTwoPlayer = (game, board) => {
     const input = getInput();
     if (game.isOver) {
-        return;
-    }
-    if (input.restart) {
-        game.state = STATES[3];
         return;
     }
     if (input.right && board.selectedCell % 3 < 2) {

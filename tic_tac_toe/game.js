@@ -6,6 +6,16 @@ const createGame = () => {
         winner: null,
         isOver: false,
         selectedOption: 0,
+        players: [
+            {
+                name: "",
+                icon: "X",
+            },
+            {
+                name: "",
+                icon: "O",
+            },
+        ],
     };
 };
 

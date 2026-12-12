@@ -5,6 +5,7 @@ const STATES = {
     1: "BOT",
     2: "GAME_OVER",
     3: "MENU",
+    4: "PLAYER_SETUP",
 };
 
 const COLORS = {
